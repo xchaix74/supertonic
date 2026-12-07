@@ -1,0 +1,74 @@
+# Supertonic STD — GH ignore list
+# Local only, never upload to GitHub
+
+# Backup besar — local sahaja
+*.zip
+*.bak.*
+*.bak
+
+# Assets / weights owner — 383M, download ikut README, jangan naik GH
+std/assets/
+assets/
+*.onnx
+*.json
+!package.json
+!tsconfig.json
+
+# Arkib owner — rujukan local sahaja, ada .git owner dalam tu
+std/original-owner/
+original-owner/
+
+# Nota peribadi / handover — local sahaja
+**/HANDOVER-*.md
+**/NOTA-*.md
+**/NOTA-*
+docs/NOTA-*
+docs/HANDOVER-*
+docs/CG-*
+docs/STD-*
+docs/CASE-*
+docs/PLAN-*
+docs/RFC-*
+
+# Fail ujian dengar — bukan produk
+*.wav
+*.opus
+*.mp3
+*.flac
+*.ogg
+*.aac
+*.m4a
+
+# Cache / build / pool local
+__pycache__/
+*.pyc
+*.pyo
+.cg-local-pool/
+.cq-local-pool/
+.venv/
+venv/
+.env
+.cg-token
+.env.local
+
+# Logs / DB local
+logs/
+db/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Git dalam git — jangan naik
+.git/
+
+# Housekeeping scripts — local only, not product
+scripts/

@@ -1,0 +1,37 @@
+Supertonic STD — License
+
+1. This wrapper (STD) — GFGF @ 2GF
+
+"I got free, I give free" — GFGF @ 2GF.
+
+The STD wrapper in this repo — Dockerfile, app_main.py,
+requirements.txt, scripts/dev.sh, docs written for STD —
+is given free. You may use, copy, modify and share it free,
+under the same spirit: if you got it free, give it free.
+
+No warranty. Use at your own risk.
+
+2. Owner Python code — owner license
+
+The Python package `supertonic/` is owner code from
+Supertone / Supertonic-3, kept 100% as owner wrote it
+for STD. It is licensed by its owner under the owner
+license file.
+
+See owner LICENSE in original-owner/source-py/LICENSE
+for the full owner license text. Owner copyright stays
+with owner.
+
+3. Model weights / assets — OpenRAIL-M
+
+The model weights and voice styles in assets/ are NOT
+covered by owner license or by GFGF @ 2GF. They are model
+artefacts under OpenRAIL-M (Open Responsible AI License
+— Model).
+
+Assets are NOT in this GH repo (see .gitignore).
+Download them only from the owner source named in README.md
+and follow OpenRAIL-M terms for use, sharing and
+restrictions. Do NOT re-upload the weights as your own.
+
+Contact: via GH only. No email published.

@@ -1,0 +1,11 @@
+original-owner/
+docs/
+NOTA-STD20-Supertonic-3.md
+*.wav
+*.opus
+*.mp3
+scripts/
+.git/
+.gitignore
+__pycache__/
+*.pyc
