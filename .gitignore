@@ -71,4 +71,4 @@ Thumbs.db
 .git/
 
 # Housekeeping scripts — local only, not product
-scripts/
+/scripts/
