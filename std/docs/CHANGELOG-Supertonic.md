@@ -134,3 +134,25 @@ Bukti Ujian — DH
 - About GH: Description Supertonic STD TTS offline CPU owner 100 percent, Website hub.docker.com/r/xchaix74/supertonic, Topics supertonic tts text-to-speech onnx cpu offline openai-compatible malay indonesian
 Langkah Seterusnya
 - User sahkan cat 2 fail CHANGELOG, lepas tu tutup STD, buka FAT bila user kata sahaja
+
+[0.1.5] — 07/12/2026 15:30:00 MYT (Isnin)
+Ditambah
+- DH overview complete, Description + Category + Overview semua dah isi
+Diubah
+- Fail: CHANGELOG.md + std/docs/CHANGELOG-Supertonic.md, Backup: tiada, append dari EOF, Sebab: rekod DH complete 0.1.5 ini
+Dibetulkan
+- Masalah: DH tunjuk INCOMPLETE, Add a description, Add a category, Bukti log: screenshot DH sebelum isi tunjuk 3 tu kosong, Fix: isi Description + Category Machine learning and AI + Overview dari fail md bersih DH-Overview-Supertonic.md tanpa code block bersarang, Ujian: screenshot DH lepas isi tunjuk Description + Category + Overview penuh, bukan INCOMPLETE lagi
+- Masalah: overview dari chat broken, Bukti log: user kata semuanya broken, Fix: buat fail md bersih DH-Overview-Supertonic.md, buang semua code block bersarang, tinggal teks biasa + arahan docker sebaris, Ujian: paste dari fail md, DH render betul
+Dibuang
+- Tiada
+Isu Terbuka
+- Tiada untuk DH, DH dah complete
+- FAT masih belum mula, tunggu user kata sahaja
+Bukti Ujian — DH
+- Repo: xchaix74/supertonic, size 465.3 MB, pulls 71, stars 0
+- Description: Supertonic STD - TTS offline, CPU only, owner 100 percent, 6 languages, 3 formats PASS
+- Category: Machine learning and AI
+- Overview: Supertonic STD sampai FAT belum mula, bahagian Pull, Run, Endpoints, Test cepat, Voices, Languages, Formats, Footprint, Limits, Status semua ada
+- Tags: latest + std + 0.1.3, semua less than 1 day
+Langkah Seterusnya
+- User sahkan cat 2 fail CHANGELOG, lepas tu commit + push 0.1.5, tutup STD
