@@ -241,3 +241,40 @@ Test Evidence
 
 Next Steps
 - User verifies 2 docs files after append with cat, then close STD or go to FAT when user says so
+
+## 0.1.7 - DC central - 07/12/2026
+
+### Added
+- Added supertonic-std service to central docker-compose at /opt/03-ai-heavy/docker-compose.yml.
+- Added Traefik route /tts/supertonic-std with stripprefix middleware.
+- Added Sablier labels: sablier.enable=true, sablier.group=03-ai-heavy, sablier.ready-after=15s.
+- Added central DC port mapping 9154:8000. Host port 9154 decided by user. Internal port 8000 unchanged.
+- Added service definition: build context ./supertonic/std, Dockerfile Dockerfile, image xchaix74/supertonic:std, container_name supertonic-std, restart unless-stopped, network ai-network.
+- Added environment SUPERTONIC_PORT=8000.
+
+### Changed
+- Changed deployment mode from standalone docker run on port 8000 to central docker-compose managed service on port 9154.
+- Changed test endpoint from http://127.0.0.1:8000 to http://127.0.0.1:9154 for DC tests.
+
+### Fixed
+- Fixed DC test payload: added required field model supertonic-3. Previous payload without model returned 422 Field required.
+- Fixed voice name: corrected from en_male to M1. Supertonic voices are M1-M5 and F1-F5 from /app/assets/voice_styles. There is no en_male voice. Language is determined by input text, not by voice name.
+- Fixed port assumption: removed assistant-proposed port 9150. User-decided port is 9154.
+
+### Test Evidence - DC central
+- docker compose config: supertonic-std published 9154, target 8000, protocol tcp.
+- docker compose up -d supertonic-std: Container supertonic-std Started.
+- docker ps: 0.0.0.0:9154->8000/tcp, status Up.
+- GET http://127.0.0.1:9154/health: 200 OK, {"status":"ok","ready":true,"model":"supertonic-3"}.
+- POST http://127.0.0.1:9154/v1/audio/speech with model supertonic-3, input test supertonic dalam docker compose, voice M1, response_format wav: real 0m1.342s, output 265K, file type RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, mono 44100 Hz. PASS.
+- docker exec supertonic-std ls -lh /app/assets: total 383M, folders onnx and voice_styles. Model is baked in image, no volume mount needed for STD.
+- docker exec supertonic-std du -sh /app/assets /app/supertonic: 383M /app/assets, 156K /app/supertonic.
+- docker exec supertonic-std ls -lh /app/assets/voice_styles: F1.json-F5.json, M1.json-M5.json, total 2.9M. No /v1/voices or /voices endpoint, both return Not Found.
+
+### Open Issues
+- FAT not started. Pending user instruction only.
+- No volume mount for model in STD. Volume only if FAT needs model swap without rebuild.
+
+### Next Steps
+- Commit CHANGELOG 0.1.7 and push to GH main.
+- Do not reopen STD except critical bug.
