@@ -278,3 +278,31 @@ Next Steps
 ### Next Steps
 - Commit CHANGELOG 0.1.7 and push to GH main.
 - Do not reopen STD except critical bug.
+
+## 0.1.8 - DH sync latest with std - 07/12/2026
+
+### Added
+- No new code. Docs only for DH tag sync.
+
+### Changed
+- Changed DH tag latest to follow STD current image after DC rebuild.
+
+### Fixed
+- Fixed DH tag divergence after DC rebuild: std was new digest, latest was still old digest.
+- Fixed by retagging: docker tag xchaix74/supertonic:std xchaix74/supertonic:latest, then docker push xchaix74/supertonic:latest.
+
+### Test Evidence - DH
+- Before sync: std c594d245a2b0, latest 4785c8fc9824, 0.1.3 4785c8fc9824.
+- After sync: std c594d245a2b0, latest c594d245a2b0, 0.1.3 4785c8fc9824.
+- DH push latest: digest sha256:c594d245a2b025a29efb2146caf6b0edfac730e2567ff547feb5cf3b990ba9da, size 856.
+- docker images xchaix74/supertonic: std + latest both 1.26GB DISK USAGE, 488MB CONTENT SIZE, ID c594d245a2b0.
+- Tag 0.1.3 kept frozen at 4785c8fc9824, digest sha256:4785c8fc98244d32bb97992c536734e6b6d27104931359186cc8e3e0c2499a18. Do not retag 0.1.3.
+- Reason for new digest: DC rebuild produced new layers even though size stayed 1.26GB / 488MB.
+
+### Open Issues
+- FAT not started. Pending user instruction only.
+- STD closed except critical bug.
+
+### Next Steps
+- Commit CHANGELOG 0.1.8 and push to GH main.
+- Do not push 0.1.3 again. 0.1.3 stays frozen.
