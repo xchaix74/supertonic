@@ -24,7 +24,7 @@ Training / tambah bahasa baharu tidak disokong oleh owner.
 - Training / fine-tune: NOT provided by owner, inference only
 - Port STD: 8000
 - Container STD: supertonic-std
-- Image DH: xchaix74/supertonic-std
+- Image DH: xchaix74/supertonic
 
 ## What Is NOT In This Repo
 - assets/ is NOT in GH (see .gitignore). 383M weights owner.
@@ -42,7 +42,7 @@ Training / tambah bahasa baharu tidak disokong oleh owner.
 - Build will fail if assets missing — app_main.py uses local assets only, no download.
 
 ## Quick Start — Container Image (DH)
-- Pull: xchaix74/supertonic-std
+- Pull: xchaix74/supertonic
 - Run: container run, port 8000, with std/assets/ mounted at /app/assets if you build from source, or use image that already has assets per your own build.
 - Check: GET http://127.0.0.1:8000/health — expect status ok, ready true, model supertonic-3
 - Speak: POST http://127.0.0.1:8000/v1/audio/speech with model supertonic-3, voice M1, lang en, response_format wav
