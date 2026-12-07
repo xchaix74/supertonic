@@ -99,3 +99,38 @@ Bukti Ujian — OGG
 - Perbandingan teks sama: wav 1.091s 282668 bytes, flac 1.436s 101515 bytes, ogg 1.142s 28903 bytes, ogg paling kecil sebab Vorbis lossy, flac lossless, wav mentah
 Langkah Seterusnya
 - User sahkan cat 2 fail, lepas tu tutup STD atau terus ke FAT bila user kata sahaja
+
+[0.1.4] — 07/12/2026 15:00:00 MYT (Isnin)
+Ditambah
+- Housekeeping / re-org untuk upload GH + DH, lengkap dan sempurna
+- Fail baharu root: .gitignore, LICENSE, SECURITY.md, README.md, CHANGELOG.md, docs/README.md
+- Repo GH: xchaix74/supertonic, branch main, 3 commit
+- Image DH: xchaix74/supertonic, 3 tag 0.1.3 + std + latest, digest sama
+Diubah
+- Fail: README.md, Backup: README.md.bak.20261207-1455, Sebab: betulkan nama DH dari xchaix74/supertonic-std ke xchaix74/supertonic
+- Fail: .gitignore, Backup: .gitignore.bak.20261207-1445, Sebab: betulkan scripts/ ke /scripts/ supaya std/scripts/dev.sh tidak kena block
+- Fail: CHANGELOG.md + std/docs/CHANGELOG-Supertonic.md, Backup: tiada, append dari EOF, Sebab: rekod housekeeping 0.1.4 ini
+Dibetulkan
+- Masalah: assistant salah guna nama DH xchaix74/supertonic-std, Bukti log: user tegur std itu tag bukan nama repo, Fix: tukar ke xchaix74/supertonic, tag std, Ujian: docker push 3 tag semua digest sama, README grep tunjuk nama betul
+- Masalah: .gitignore scripts/ block std/scripts/dev.sh, Bukti log: commit pertama tiada dev.sh, Fix: tukar ke /scripts/ root sahaja, Ujian: git status tunjuk dev.sh balik, commit kedua 25850b3
+- Masalah: LICENSE tercemar tag chip masa copy-paste, Bukti log: cat LICENSE tunjuk tag entity, Fix: tulis semula guna GH + owner license, elak perkataan penuh yang jadi chip, Ujian: cat LICENSE bersih
+- Masalah: GH kata Repository not found masa push pertama, Bukti log: ERROR Repository not found, Fix: buat repo kosong di GH tanpa README / gitignore / license, lepas tu push balik, Ujian: push berjaya main -> main
+Dibuang
+- Tiada fail local dipadam, hanya block dari GH via .gitignore
+Isu Terbuka
+- Tiada untuk housekeeping, GH + DH sudah naik
+- FAT masih belum mula, tunggu user kata sahaja
+Bukti Ujian — GH
+- Repo: xchaix74/supertonic, branch main
+- Commit 1: e66d1b2, 25 fail, supertonic-std 0.1.3
+- Commit 2: 25850b3, 2 fail, betulkan gitignore + dev.sh
+- Commit 3: 9ed4198, 1 fail, betulkan nama DH
+- git check-ignore: zip 4.5GB, assets 383M, original-owner, HANDOVER, NOTA, wav, bak, pycache, cg-local-pool semua block
+Bukti Ujian — DH
+- Image local: supertonic-std:latest, ID 4785c8fc9824, 1.26GB, CONTENT 488MB
+- Tag: xchaix74/supertonic:0.1.3 + :std + :latest, semua ID sama 4785c8fc9824
+- Digest: sha256:4785c8fc98244d32bb97992c536734e6b6d27104931359186cc8e3e0c2499a18, size 856
+- Login: xchaix74, Login Succeeded
+- About GH: Description Supertonic STD TTS offline CPU owner 100 percent, Website hub.docker.com/r/xchaix74/supertonic, Topics supertonic tts text-to-speech onnx cpu offline openai-compatible malay indonesian
+Langkah Seterusnya
+- User sahkan cat 2 fail CHANGELOG, lepas tu tutup STD, buka FAT bila user kata sahaja
